@@ -1,0 +1,531 @@
+﻿<style>
+    body {
+        overflow-x: hidden;
+        background: linear-gradient(to bottom,#f8fbff,#eef5ff);
+        font-family: Segoe UI;
+    }
+
+    /* HERO */
+
+    .hero {
+        padding-top: 25px;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 50px;
+        align-items: center;
+    }
+
+    .hero-left {
+        padding-right: 30px;
+    }
+
+        .hero-left h1 {
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1.08;
+            margin-bottom: 10px;
+        }
+
+            .hero-left h1 span {
+                color: #2563eb;
+            }
+
+    .hero-rotator {
+        min-height: 120px;
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 28px;
+    }
+
+    #typing {
+        display: block;
+        background: linear-gradient(90deg,#2563eb,#06b6d4,#8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    /* BUTTONS */
+
+    .btn {
+        border-radius: 18px;
+        font-weight: 700;
+        padding: 15px 30px;
+        transition: .3s;
+    }
+
+    .btn-primary {
+        background: linear-gradient(90deg,#2563eb,#06b6d4);
+        border: none;
+        box-shadow: 0 12px 30px rgba(37,99,235,.30);
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(37,99,235,.45);
+        }
+
+    .btn-outline-dark {
+        border: 2px solid #0f172a;
+    }
+
+    /* BADGE */
+
+    .ai-badge {
+        display: inline-block;
+        background: #0f172a;
+        color: #60a5fa;
+        padding: 10px 18px;
+        border-radius: 30px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        animation: pulse 2s infinite;
+    }
+
+    @@keyframes pulse {
+        50% {
+            transform: scale(1.04);
+        }
+    }
+
+    /* DASHBOARD CARD */
+
+    .dashboard-card {
+        background: rgba(255,255,255,.78);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255,255,255,.45);
+        border-radius: 32px;
+        padding: 35px;
+        box-shadow: 0 20px 60px rgba(37,99,235,.18);
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .mini-card {
+        background: #f8fbff;
+        padding: 24px;
+        border-radius: 22px;
+        transition: .3s;
+    }
+
+        .mini-card h3 {
+            font-size: 34px;
+            font-weight: 900;
+            color: #2563eb;
+        }
+
+        .mini-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(37,99,235,.15);
+        }
+
+    /* AI INSIGHT */
+
+    .ai-card {
+        margin-top: 35px;
+        background: linear-gradient(135deg,#0f172a,#1e3a8a);
+        color: white;
+        padding: 22px;
+        border-radius: 22px;
+        box-shadow: 0 14px 40px rgba(30,58,138,.28);
+    }
+
+    /* FEATURES */
+
+    .features {
+        margin-top: 70px;
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 30px;
+    }
+
+    .feature {
+        background: rgba(255,255,255,.82);
+        backdrop-filter: blur(14px);
+        padding: 35px;
+        border-radius: 26px;
+        transition: .35s;
+        box-shadow: 0 8px 25px rgba(0,0,0,.06);
+    }
+
+        .feature h4 {
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+
+        .feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 45px rgba(37,99,235,.14);
+        }
+
+    /* TICKER */
+
+    .ticker-wrap {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        margin-top: 50px;
+        padding: 16px 0;
+    }
+
+    .ticker-move {
+        display: inline-block;
+        min-width: 100%;
+        padding-left: 100%;
+        font-weight: 700;
+        color: #475569;
+        animation: ticker 18s linear infinite;
+    }
+
+    @@keyframes ticker {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(-100%);
+        }
+    }
+
+    /* FLOAT BLOBS */
+
+    .ai-blob {
+        position: fixed;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: .25;
+        z-index: -1;
+        animation: floatMove 8s infinite ease-in-out;
+    }
+
+    .blob1 {
+        background: #3b82f6;
+        top: 120px;
+        right: 120px;
+    }
+
+    .blob2 {
+        background: #10b981;
+        bottom: 100px;
+        left: 120px;
+        animation-delay: 2s;
+    }
+
+    @@keyframes floatMove {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-30px);
+        }
+    }
+
+    /* NAV ACTIVE SUPPORT */
+
+    .nav-link {
+        position: relative;
+        font-weight: 700;
+        margin: 0 14px;
+        padding: 10px 18px !important;
+        border-radius: 14px;
+        transition: .35s;
+    }
+
+        /* hover glow */
+        .nav-link:hover {
+            background: rgba(255,255,255,.12);
+            transform: translateY(-1px);
+        }
+
+        /* current active page */
+        .nav-link.active {
+            background: linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.08));
+            color: #fff !important;
+            box-shadow: 0 8px 24px rgba(255,255,255,.08);
+        }
+
+        /* underline indicator */
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            left: 18px;
+            bottom: 4px;
+            width: 0;
+            height: 3px;
+            background: #facc15;
+            border-radius: 20px;
+            transition: .35s;
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 55%;
+        }
+
+        /* active glowing dot */
+        .nav-link.active:before {
+            content: '';
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 12px #22c55e;
+        }
+
+    /* MOBILE */
+
+    @@media(max-width:900px) {
+
+        .hero {
+            grid-template-columns: 1fr;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-left h1 {
+            font-size: 42px;
+        }
+
+        .hero-rotator {
+            font-size: 28px;
+        }
+    }
+</style>
+
+
+<section id="home" class="hero">
+
+    <div class="hero-left">
+
+        <div class="ai-badge">
+            🚀 AI Powered Procurement Platform
+        </div>
+
+        <h1>
+            Modern <span>Inventory Management</span>
+        </h1>
+
+        <div class="hero-rotator">
+            <span id="typing"></span>
+        </div>
+
+        <div class="hero-actions">
+
+            <a href="/Account/Register" class="btn btn-primary">
+                Start Free →
+            </a>
+
+            <a href="#features" class="btn btn-outline-dark">
+                Explore
+            </a>
+
+        </div>
+
+        <p class="lead">
+            Smart stock control, vendor intelligence,
+            procurement automation and approval workflow.
+        </p>
+
+        <div style="margin-top:30px;color:#64748b;font-weight:600;">
+            Trusted by Procurement Teams • Secure JWT Auth • AI Assisted Decisions
+        </div>
+
+    </div>
+
+
+
+    <div class="dashboard-card">
+
+        <div class="stats">
+
+            <div class="mini-card">
+                <h3>12,480</h3>
+                Items In Stock
+            </div>
+
+            <div class="mini-card">
+                <h3>183</h3>
+                Active Vendors
+            </div>
+
+            <div class="mini-card">
+                <h3>94</h3>
+                Purchase Orders
+            </div>
+
+            <div class="mini-card">
+                <h3>16</h3>
+                Pending Approvals
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<div class="ai-card">
+    <h5>AI Assistant Insight</h5>
+    <p id="insight">
+        Predicting low stock risk in 3 items...
+    </p>
+</div>
+
+
+
+<section id="features" class="features">
+
+    <div class="feature">
+        <h4>🤖 AI Demand Forecast</h4>
+        <p>Predict low stock before shortages happen.</p>
+    </div>
+
+    <div class="feature">
+        <h4>📑 Procurement Workflow</h4>
+        <p>Manage quotations, approvals and vendors.</p>
+    </div>
+
+    <div class="feature">
+        <h4>📊 Live Analytics</h4>
+        <p>Interactive inventory dashboards.</p>
+    </div>
+
+</section>
+
+
+
+<div class="ticker-wrap">
+    <div class="ticker-move">
+        📈 Copper prices up 4% • Supply chain risk reduced • AI reorder alerts generated
+    </div>
+</div>
+
+
+<div class="ai-blob blob1"></div>
+<div class="ai-blob blob2"></div>
+
+
+<script>
+
+    const words=[
+    "Powered By AI Intelligence",
+    "With Smart Procurement Automation",
+    "Using Predictive Stock Insights"
+    ];
+
+    let wi=0;
+    let ci=0;
+
+    function type(){
+
+    let current=words[wi];
+
+    document.getElementById("typing").innerHTML=
+    current.substring(0,ci++);
+
+    if(ci>current.length){
+    setTimeout(()=>{
+    ci=0;
+    wi=(wi+1)%words.length;
+    type();
+    },1500);
+    return;
+    }
+
+    setTimeout(type,80);
+    }
+
+    type();
+
+
+
+    const insights=[
+    "Predicting low stock risk in 3 items...",
+    "Vendor pricing anomaly detected...",
+    "Purchase trend increased by 14%..."
+    ];
+
+    let k=0;
+
+    setInterval(()=>{
+    k=(k+1)%insights.length;
+    document.getElementById("insight").innerText=insights[k];
+    },3000);
+
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const sections = document.querySelectorAll("section[id]");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        function setActiveMenu() {
+
+            let current = "home"; // default page load pe Home active
+
+            sections.forEach(sec => {
+                let top = sec.offsetTop - 140;
+                let height = sec.offsetHeight;
+
+                if (window.pageYOffset >= top) {
+                    current = sec.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+
+                if (link.getAttribute("href") === "#" + current) {
+                    link.classList.add("active");
+                }
+            });
+        }
+
+        /* page load pe active */
+        setActiveMenu();
+
+        /* scroll pe active change */
+        window.addEventListener("scroll", setActiveMenu);
+
+        /* smooth click transition */
+        navLinks.forEach(link=>{
+            link.addEventListener("click", function(e){
+
+                let targetId=this.getAttribute("href");
+
+                if(targetId.startsWith("#")){
+                    e.preventDefault();
+
+                    let target=document.querySelector(targetId);
+
+                    window.scrollTo({
+                        top:target.offsetTop-80,
+                        behavior:"smooth"
+                    });
+                }
+
+            });
+        });
+
+    });
+</script>

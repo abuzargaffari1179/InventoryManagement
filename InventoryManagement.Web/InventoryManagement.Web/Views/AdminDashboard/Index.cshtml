@@ -1,0 +1,251 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: #0b1220;
+        font-family: Segoe UI;
+        color: white;
+    }
+
+    .dashboard {
+        padding: 25px;
+    }
+
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .welcome {
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .subtitle {
+        color: #94a3b8;
+        font-size: 14px;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-top: 20px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 18px;
+        backdrop-filter: blur(12px);
+        transition: 0.3s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+        }
+
+        .card h2 {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        .card h1 {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+    .inventory-section {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+    }
+
+    .panel {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 18px;
+        padding: 20px;
+    }
+
+        .panel h3 {
+            margin-bottom: 15px;
+        }
+
+    table {
+        width: 100%;
+        color: white;
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .status {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+    }
+
+    .low {
+        background: #ef4444;
+    }
+
+    .medium {
+        background: #f59e0b;
+    }
+
+    .high {
+        background: #22c55e;
+    }
+
+    .ai-box {
+        background: linear-gradient(135deg,#2563eb,#0ea5e9);
+        padding: 18px;
+        border-radius: 18px;
+        color: white;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+    }
+
+    .action-btn {
+        padding: 12px 18px;
+        border-radius: 14px;
+        text-decoration: none;
+        background: rgba(255,255,255,.06);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,.12);
+        transition: .3s;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59,130,246,.25);
+        }
+
+    .blue-btn {
+        background: linear-gradient(90deg,#2563eb,#06b6d4);
+        border: none;
+    }
+
+    .glow-card {
+        background: linear-gradient(135deg,#111827,#1e3a8a);
+        box-shadow: 0 15px 50px rgba(37,99,235,.15);
+    }
+
+    .trend.up {
+        background: #16a34a;
+        padding: 6px 12px;
+        border-radius: 30px;
+        font-size: 12px;
+    }
+</style>
+
+<div class="dashboard">
+
+    <div class="top-bar">
+        <div>
+            <div class="welcome">Welcome Back 👋</div>
+            <div class="subtitle">Inventory Management Dashboard</div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/ItemsMaster/ItemsDetails" class="action-btn">+ Add Item</a>
+            <a href="/BrandMaster/Index" class="action-btn">Brands</a>
+            <a href="/UserManagement/UsersDetails" class="action-btn">Users</a>
+            <a href="/PurchaseOrder/Index" class="action-btn blue-btn">
+                Create PO
+            </a>
+        </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards">
+        <div class="card glow-card">
+            <small>Total Items</small>
+            <h1>1,245</h1>
+            <span class="trend up">↑ 8.2%</span>
+        </div>
+        <div class="card">
+            <h2>Low Stock</h2>
+            <h1>32</h1>
+        </div>
+        <div class="card">
+            <h2>Suppliers</h2>
+            <h1>58</h1>
+        </div>
+        <div class="card">
+            <h2>Pending Orders</h2>
+            <h1>19</h1>
+        </div>
+    </div>
+
+    <!-- MAIN SECTION -->
+    <div class="inventory-section">
+
+        <!-- TABLE -->
+        <div class="panel">
+            <h3>Recent Inventory</h3>
+            <table>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>Laptop</td>
+                    <td>12</td>
+                    <td><span class="status high">High</span></td>
+                </tr>
+                <tr>
+                    <td>Mouse</td>
+                    <td>5</td>
+                    <td><span class="status low">Low</span></td>
+                </tr>
+                <tr>
+                    <td>Keyboard</td>
+                    <td>18</td>
+                    <td><span class="status medium">Medium</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- AI PANEL -->
+        <div class="panel">
+            <div class="ai-box">
+                <h3>🤖 AI Insights</h3>
+                <p>Stock prediction suggests 3 items will go low within 7 days.</p>
+            </div>
+
+            <div style="margin-top:15px; color:#94a3b8; font-size:13px;">
+                • Auto reorder suggestion enabled<br>
+                • Demand trend rising 12%<br>
+                • Supplier delay risk low
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<script>
+    history.pushState(null,null,location.href);
+
+    window.onpopstate = function () {
+        history.go(1);
+    };
+</script>

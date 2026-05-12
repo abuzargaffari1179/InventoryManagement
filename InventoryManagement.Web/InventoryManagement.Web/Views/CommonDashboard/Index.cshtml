@@ -1,0 +1,262 @@
+﻿@{
+    ViewData["Title"] = "Common Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: #0b1220;
+        font-family: Segoe UI;
+        color: white;
+    }
+
+    .dashboard {
+        padding: 25px;
+    }
+
+    .top {
+        margin-bottom: 25px;
+    }
+
+    .welcome {
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .sub {
+        color: #94a3b8;
+        margin-top: 5px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 20px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 18px;
+        backdrop-filter: blur(10px);
+    }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .card h2 {
+            margin-top: 10px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+    .status-box {
+        margin-top: 25px;
+        padding: 20px;
+        border-radius: 18px;
+        background: rgba(245, 158, 11, 0.15);
+        border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+        .status-box h3 {
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+    .info-section {
+        margin-top: 25px;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+    }
+
+    .panel {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+        .panel h3 {
+            margin-bottom: 10px;
+        }
+
+    ul {
+        padding-left: 18px;
+        color: #94a3b8;
+    }
+
+    li {
+        margin-bottom: 8px;
+    }
+
+    .btn {
+        margin-top: 15px;
+        background: linear-gradient(90deg,#3b82f6,#2563eb);
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 12px;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    /* NEWS SLIDER */
+    #newsSlider {
+        position: relative;
+        height: 120px;
+        overflow: hidden;
+    }
+
+    .news-item {
+        position: absolute;
+        width: 100%;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: all 0.7s ease;
+        color: #94a3b8;
+    }
+
+        .news-item.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+    /* VIDEO */
+    .video-box {
+        margin-top: 20px;
+    }
+
+    video {
+        width: 100%;
+        border-radius: 12px;
+    }
+</style>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+    <div class="top">
+        <div class="welcome">
+            Welcome 👋 <span style="color:#60a5fa">@ViewBag.UserName</span>
+        </div>
+        <div class="sub">Your account is under review by admin</div>
+    </div>
+
+    <!-- BASIC INFO -->
+    <div class="grid">
+
+        <div class="card">
+            <h3>Account Status</h3>
+            <h2>Pending</h2>
+        </div>
+
+        <div class="card">
+            <h3>Access Level</h3>
+            <h2>Limited</h2>
+        </div>
+
+        <div class="card">
+            <h3>Requests Allowed</h3>
+            <h2>View Only</h2>
+        </div>
+
+    </div>
+
+    <!-- STATUS ALERT -->
+    <div class="status-box">
+        <h3>⚠ Approval Pending</h3>
+        <p>
+            Your account is waiting for admin approval. Once approved, you will get full access to inventory system, dashboard, and requests module.
+        </p>
+    </div>
+
+    <!-- INFO + NEWS -->
+    <div class="info-section">
+
+        <!-- COMPANY INFO -->
+        <div class="panel">
+            <h3>🏢 About System</h3>
+            <p style="color:#94a3b8;">
+                Inventory Management System helps organizations manage stock,
+                approvals, suppliers, and procurement workflows in a smart way.
+            </p>
+
+            <button class="btn">
+                Explore Features (Locked 🔒)
+            </button>
+        </div>
+
+        <!-- NEWS -->
+        <div class="panel">
+            <h3>📰 Updates</h3>
+            <ul>
+                <li>New approval system added</li>
+                <li>AI inventory prediction enabled</li>
+                <li>Security upgrade completed</li>
+                <li>Admin dashboard improved</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- LIVE NEWS SLIDER -->
+    <div class="panel" style="margin-top:25px;">
+        <h3>📰 Live World News</h3>
+        <div id="newsBox" style="color:#94a3b8;"></div>
+    </div>
+
+    <!-- VIDEO -->
+    <div class="panel video-box">
+        <h3>🎥 Discovery Channel Updates</h3>
+
+        <iframe width="100%" height="250"
+                src="https://www.youtube.com/embed/tgbNymZ7vqY"
+                frameborder="0"
+                allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+    async function loadNews() {
+        try {
+            const res = await fetch("https://content.guardianapis.com/search?api-key=test");
+            const data = await res.json();
+
+            let html = "";
+
+            data.response.results.slice(0, 5).forEach(n => {
+                html += `
+                    <div style="margin-bottom:10px;">
+                        🔹 <a target="_blank" style="color:#60a5fa" href="${n.webUrl}">
+                            ${n.webTitle}
+                        </a>
+                    </div>
+                `;
+            });
+
+            document.getElementById("newsBox").innerHTML = html;
+
+        } catch (e) {
+            document.getElementById("newsBox").innerHTML = "News load failed";
+        }
+    }
+
+    loadNews();
+    setInterval(loadNews, 60000);
+</script>
+<script>
+    history.pushState(null,null,location.href);
+
+    window.onpopstate = function () {
+        history.go(1);
+    };
+</script>

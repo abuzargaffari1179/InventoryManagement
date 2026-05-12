@@ -1,0 +1,585 @@
+﻿@{
+    ViewData["Title"] = "Item Master";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .req {
+        display: none;
+        color: red;
+        font-weight: bold;
+        margin-left: 2px;
+    }
+
+    .page-card {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.08);
+        margin-bottom: 25px;
+    }
+
+    .page-header {
+        background: #16a34a;
+        color: #fff;
+        padding: 12px 18px;
+        font-size: 20px;
+        font-weight: 600;
+        border-radius: 18px 18px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .content-scroll {
+        padding: 20px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .input-box {
+        border: 1px solid #dbe3ef;
+        padding: 12px 14px;
+        border-radius: 12px;
+        width: 100%;
+    }
+
+    .action-btn {
+        padding: 12px 22px;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-right: 8px;
+    }
+
+    .update-btn {
+        background: #10b981;
+        color: #fff;
+    }
+
+    .clear-btn {
+        background: #64748b;
+        color: #fff;
+    }
+
+    .search-box {
+        width: 280px;
+        padding: 10px 15px;
+        border-radius: 30px;
+        border: 1px solid #cbd5e1;
+    }
+
+    .list-scroll {
+        max-height: 250px;
+        overflow-y: auto;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-top: none;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .list-table {
+        width: 100%;
+        border-collapse: separate; /* collapse hatao */
+        border-spacing: 0 5px; /* ye tera visual gap dega */
+    }
+
+        .list-table thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+            .list-table thead th {
+                position: sticky;
+                top: 2px;
+                background: #16a34a;
+                color: #fff;
+                padding: 14px;
+                z-index: 11;
+                box-shadow: 0 2px 6px rgba(0,0,0,.08);
+                border-right: 1px solid rgba(255,255,255,.45); /* white divider */
+            }
+
+                .list-table thead th:last-child {
+                    border-right: none;
+                }
+
+        .list-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            border-right: 1px solid #d6d6d6; /* light black divider */
+            background: #fff;
+        }
+
+            .list-table td:last-child {
+                border-right: none;
+            }
+
+    .icon-btn {
+        border: none;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .edit-btn {
+        background: #dbeafe;
+        color: #2563eb;
+    }
+
+    .delete-btn {
+        background: #fee2e2;
+        color: #ef4444;
+    }
+
+    .req {
+        display: none;
+        color: red;
+        font-weight: bold;
+        margin-left: 4px;
+    }
+
+    .input-error {
+        border: 2px solid red !important;
+        background: #fff5f5;
+    }
+</style>
+
+<div class="page-card">
+
+    <div class="page-header">
+        <span>Item Master</span>
+    </div>
+
+    <div class="content-scroll">
+
+        <div class="form-grid">
+
+            <div>
+                <label> Item Name <span id="itemReq" class="req">*</span> </label>
+                <input id="ItemName" class="input-box" placeholder="Enter Item Name" />
+            </div>
+            <div>
+                <label>Item Code <span id="codeReq" class="req">*</span></label>
+                <input id="ItemCode" class="input-box" placeholder="Enter Item Code" />
+            </div>
+            <div>
+                <label>Category<span id="catReq" class="req">*</span></label>
+                <select id="CategoryId" class="input-box"></select>
+            </div>
+            <div>
+                <label>Unit<span id="unitReq" class="req">*</span></label>
+                <select id="UnitId" class="input-box"></select>
+            </div>
+        </div>
+        <br />
+        <button id="btnSave" class="action-btn update-btn" onclick="saveItem()">
+            Save
+        </button>
+
+        <button id="btnUpdate" class="action-btn update-btn" onclick="updateItem()" style="display:none;">
+            Update
+        </button>
+
+        <button id="btnClear" class="action-btn clear-btn" onclick="clearForm()">
+            Clear
+        </button>
+    </div>
+</div>
+
+<div class="page-card">
+
+    <div class="page-header">
+        <span>Item List</span>
+
+        <input id="searchBox" class="search-box" placeholder="Search items..." />
+    </div>
+
+    <div class="list-scroll">
+
+        <table class="list-table">
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Item Name</th>
+                    <th>Item Ccde</th>
+                    <th>Category</th>
+                    <th>Unit</th>
+                    <th>Created By</th>
+                    <th>Created Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="tblItems"></tbody>
+
+        </table>
+
+    </div>
+</div>
+
+<script>
+
+    let selectedId=0;
+    const apiBase="https://localhost:7099/api/item";
+
+    function getToken(){
+     return '@Context.Session.GetString("JWT")';
+    }
+
+    $(document).ready(function(){
+        loadItems();
+        loadCategories();
+        loadUnits();
+        showSaveMode();
+    });
+
+    function showSaveMode(){
+        $("#btnSave").show();
+        $("#btnUpdate").hide();
+    }
+
+    function showUpdateMode(){
+        $("#btnSave").hide();
+        $("#btnUpdate").show();
+    }
+
+    function validateForm(){
+
+     $(".req").hide();
+     $(".input-box").removeClass("input-error");
+
+     if(!$("#ItemName").val().trim()){
+         $("#itemReq").show();
+         $("#ItemName").addClass("input-error").focus();
+         toastr.info("Item Name required");
+         return false;
+     }
+
+     if(!$("#ItemCode").val().trim()){
+         $("#codeReq").show();
+         $("#ItemCode").addClass("input-error").focus();
+         toastr.info("Item Code required");
+         return false;
+     }
+
+     if(!$("#CategoryId").val()){
+         $("#catReq").show();
+         $("#CategoryId").addClass("input-error").focus();
+         toastr.info("Category required");
+         return false;
+     }
+
+     if(!$("#UnitId").val()){
+         $("#unitReq").show();
+         $("#UnitId").addClass("input-error").focus();
+         toastr.info("Unit required");
+         return false;
+     }
+
+     return true;
+    }
+
+
+    function saveItem(){
+
+     if(!validateForm()) return;
+
+     $.ajax({
+       url:apiBase,
+       type:"POST",
+       headers:{
+          Authorization:"Bearer "+getToken()
+       },
+       contentType:"application/json",
+       data:JSON.stringify({
+          id:0,
+          itemName:$("#ItemName").val().trim(),
+          itemCode:$("#ItemCode").val().trim(),
+          categoryId:Number($("#CategoryId").val()),
+          unitId:Number($("#UnitId").val()),
+          status:true
+       }),
+       success:function(){
+          toastr.success("Item saved");
+          clearForm();
+          loadItems();
+       },
+       error:function(xhr){
+          console.log(xhr.responseText);
+          toastr.error("Save failed");
+       }
+     });
+
+    }
+
+
+    function updateItem(){
+
+     if(!validateForm()) return;
+
+     $.ajax({
+       url:apiBase+"/"+selectedId,
+       type:"PUT",
+       headers:{
+          Authorization:"Bearer "+getToken()
+       },
+       contentType:"application/json",
+       data:JSON.stringify({
+          id:selectedId,
+          itemName:$("#ItemName").val().trim(),
+          itemCode:$("#ItemCode").val().trim(),
+          categoryId:Number($("#CategoryId").val()),
+          unitId:Number($("#UnitId").val()),
+          status:true
+       }),
+       success:function(){
+          toastr.success("Item updated");
+          clearForm();
+          loadItems();
+       },
+       error:function(){
+          toastr.error("Update failed");
+       }
+     });
+
+    }
+
+
+
+    function loadItems(){
+
+     $.ajax({
+       url:apiBase,
+       headers:{
+          Authorization:"Bearer "+getToken()
+       },
+       success:function(data){
+
+          let rows="";
+
+          if(!data || data.length===0){
+
+              rows=`
+               <tr>
+                <td colspan="8" style="text-align:center;padding:20px;color:gray;">
+                   No Data Found
+                </td>
+               </tr>`;
+          }
+          else{
+
+             data.forEach((i, index)=>{
+
+               rows+=`
+               <tr>
+                 <td>${index + 1}</td>
+                 <td>${i.itemName}</td>
+                 <td>${i.itemCode}</td>
+                 <td>${i.categoryName}</td>
+                 <td>${i.unitName}</td>
+                 <td>${i.createdBy}</td>
+                 <td>${i.createdDate}</td>
+                 <td>
+                   <button class='icon-btn edit-btn'
+                      onclick='editItem(${i.id})'>
+                       <i class="fa-solid fa-user-pen"></i>
+                   </button>
+
+                   <button class='icon-btn delete-btn'
+                     onclick='deleteItem(${i.id})'>
+                       <i class="fa-solid fa-trash-can"></i>
+                   </button>
+                 </td>
+               </tr>`;
+             });
+
+          }
+
+          $("#tblItems").html(rows);
+
+       },
+       error:function(){
+          toastr.error("Failed to load items");
+       }
+     });
+
+    }
+
+
+
+    function editItem(id){
+
+     selectedId=id;
+
+     $.ajax({
+       url:apiBase+"/"+id,
+       headers:{
+          Authorization:"Bearer "+getToken()
+       },
+       success:function(i){
+
+          $("#ItemName").val(i.itemName);
+          $("#ItemCode").val(i.itemCode);
+          $("#CategoryId").val(i.categoryId);
+          $("#UnitId").val(i.unitId);
+
+          $(".req").hide();
+          $(".input-box").removeClass("input-error");
+
+          showUpdateMode();
+
+          toastr.info("Item loaded for edit");
+       }
+     });
+
+    }
+
+
+
+    function deleteItem(id){
+
+     if(!confirm("Delete item ?")) return;
+
+     $.ajax({
+       url:apiBase+"/"+id,
+       type:"DELETE",
+       headers:{
+          Authorization:"Bearer "+getToken()
+       },
+       success:function(){
+          toastr.success("Item deleted");
+          loadItems();
+       },
+       error:function(){
+          toastr.error("Delete failed");
+       }
+     });
+
+    }
+
+
+
+    function loadCategories(){
+
+     $.ajax({
+       url:"https://localhost:7099/api/category",
+       headers:{
+          Authorization:"Bearer "+getToken()
+       },
+       success:function(data){
+
+          let options="<option value=''>--Select Category--</option>";
+
+          $.each(data,function(i,item){
+            options+=`
+            <option value="${item.id}">
+              ${item.categoryName}
+            </option>`;
+          });
+
+          $("#CategoryId").html(options);
+       }
+     });
+
+    }
+
+
+
+    function loadUnits(){
+
+     $.ajax({
+       url:"https://localhost:7099/api/unit",
+       headers:{
+          Authorization:"Bearer "+getToken()
+       },
+       success:function(data){
+
+          let options="<option value=''>--Select Unit--</option>";
+
+          $.each(data,function(i,item){
+             options+=`
+             <option value="${item.id}">
+               ${item.unitName}
+             </option>`;
+          });
+
+          $("#UnitId").html(options);
+       }
+     });
+
+    }
+
+
+
+    function clearForm(){
+
+     selectedId=0;
+
+     $("#ItemName").val("");
+     $("#ItemCode").val("");
+
+     $("#CategoryId").prop("selectedIndex",0);
+     $("#UnitId").prop("selectedIndex",0);
+
+     $(".req").hide();
+     $(".input-box").removeClass("input-error");
+
+     showSaveMode();
+
+     toastr.info("Form cleared");
+    }
+
+
+
+    /* live validation remove */
+
+    $("#ItemName").on("keyup",function(){
+     if($(this).val().trim()){
+       $(this).removeClass("input-error");
+       $("#itemReq").hide();
+     }
+    });
+
+    $("#ItemCode").on("keyup",function(){
+     if($(this).val().trim()){
+       $(this).removeClass("input-error");
+       $("#codeReq").hide();
+     }
+    });
+
+    $("#CategoryId").on("change",function(){
+     if($(this).val()){
+       $(this).removeClass("input-error");
+       $("#catReq").hide();
+     }
+    });
+
+    $("#UnitId").on("change",function(){
+     if($(this).val()){
+       $(this).removeClass("input-error");
+       $("#unitReq").hide();
+     }
+    });
+
+
+    $("#searchBox").on("keyup",function(){
+
+     let value=$(this).val().toLowerCase();
+
+     $("#tblItems tr").filter(function(){
+        $(this).toggle(
+          $(this).text().toLowerCase().indexOf(value)>-1
+        );
+     });
+
+    });
+
+</script>

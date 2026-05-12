@@ -1,0 +1,516 @@
+﻿@{
+    ViewData["Title"] = "User Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    .req {
+        display: none;
+        color: red;
+        font-weight: bold;
+        margin-left: 2px;
+    }
+
+    .page-card {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.08);
+        margin-bottom: 25px;
+    }
+
+    .page-header {
+        background: #16a34a;
+        color: #fff;
+        padding: 12px 18px;
+        font-size: 20px;
+        font-weight: 600;
+        border-radius: 18px 18px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .content-scroll {
+        max-height: 320px;
+        overflow-y: auto;
+        padding: 20px;
+        border: 1px solid #e5e7eb;
+        border-top: none;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 18px;
+    }
+
+    .input-box {
+        border: 1px solid #dbe3ef;
+        padding: 12px 14px;
+        border-radius: 12px;
+        width: 100%;
+    }
+
+    .input-error {
+        border: 1px solid #ef4444 !important;
+        box-shadow: 0 0 4px rgba(239,68,68,.25);
+    }
+
+    .action-btn {
+        padding: 12px 22px;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .action-btn:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+    .update-btn {
+        background: #10b981;
+        color: #fff;
+    }
+
+    .clear-btn {
+        background: #64748b;
+        color: #fff;
+        margin-left: 8px;
+    }
+
+    .search-box {
+        width: 320px;
+        padding: 10px 15px;
+        border-radius: 30px;
+        border: 1px solid #cbd5e1;
+    }
+
+    .list-scroll {
+        max-height: 250px;
+        overflow-y: auto;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-top: none;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .list-table {
+        width: 100%;
+        border-collapse: separate; /* collapse hatao */
+        border-spacing: 0 5px; /* ye tera visual gap dega */
+    }
+
+        .list-table thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+            .list-table thead th {
+                position: sticky;
+                top: 2px;
+                background: #16a34a;
+                color: #fff;
+                padding: 14px;
+                z-index: 11;
+                box-shadow: 0 2px 6px rgba(0,0,0,.08);
+                border-right: 1px solid rgba(255,255,255,.45); /* white divider */
+            }
+
+                .list-table thead th:last-child {
+                    border-right: none;
+                }
+
+        .list-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            border-right: 1px solid #d6d6d6; /* light black divider */
+            background: #fff;
+        }
+
+            .list-table td:last-child {
+                border-right: none;
+            }
+
+    .icon-btn {
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        margin-right: 8px;
+        transition: .25s ease;
+        font-size: 16px;
+    }
+
+    .edit-btn {
+        background: #dbeafe;
+        color: #2563eb;
+    }
+
+        .edit-btn:hover {
+            background: #2563eb;
+            color: white;
+            transform: scale(1.08);
+        }
+
+    .delete-btn {
+        background: #fee2e2;
+        color: #ef4444;
+    }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+            transform: scale(1.08);
+        }
+
+</style>
+
+
+
+<div class="page-card">
+
+    <div class="page-header">
+        User Master
+    </div>
+
+    <div class="content-scroll">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Full Name <span class="req">*</span></label>
+                <input id="FullName" class="input-box" />
+            </div>
+
+            <div>
+                <label>Username <span class="req">*</span></label>
+                <input id="UserName" class="input-box" />
+            </div>
+
+            <div>
+                <label>Email <span class="req">*</span></label>
+                <input id="Email" class="input-box" />
+            </div>
+
+            <div>
+                <label>Mobile <span class="req">*</span></label>
+                <input id="Mobile" class="input-box" />
+            </div>
+
+            <div>
+                <label>Gender <span class="req">*</span></label>
+                <select id="Gender" class="input-box">
+                    <option value="">-- Select Gender --</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Role <span class="req">*</span></label>
+                <select id="Role" class="input-box">
+                    <option value="">-- Select Role --</option>
+                    <option>User</option>
+                    <option>Admin</option>
+                </select>
+            </div>
+
+        </div>
+
+        <br />
+
+        <button id="btnUpdate"
+                class="action-btn update-btn"
+                onclick="updateUser()"
+                disabled>
+            Update
+        </button>
+
+        <button id="btnClear"
+                class="action-btn clear-btn"
+                onclick="clearForm()"
+                disabled>
+            Clear
+        </button>
+
+    </div>
+</div>
+
+
+
+<div class="page-card">
+
+    <div class="page-header">
+        <span>User Details List</span>
+
+        <input id="searchBox"
+               class="search-box"
+               placeholder="Search users..." />
+    </div>
+
+    <div class="list-scroll">
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Gender</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="tblUsers"></tbody>
+
+        </table>
+    </div>
+</div>
+
+
+
+<script>
+
+    let selectedId=0;
+    const apiBase="https://localhost:7099/api/usermanagement";
+
+    // ================= TOKEN =================
+    function getToken() {
+        return '@Context.Session.GetString("JWT")';
+    }
+    // function getToken() {
+    //     return sessionStorage.getItem("JWT");
+    // }
+
+    function showRequired(inputId,msg){
+        $(inputId).addClass("input-error").focus();
+        $(inputId)
+            .closest("div")
+            .find(".req")
+            .show();
+        toastr.info(msg);
+        return false;
+    }
+
+    function hideRequired(el){
+        if($(el).val().trim()!=""){
+            $(el).removeClass("input-error");
+            $(el)
+            .closest("div")
+            .find(".req")
+            .hide();
+        }
+    }
+
+    $(document).ready(function(){
+        loadUsers();
+
+        $(".input-box").on("input change",function(){
+            hideRequired(this); // ❌ FIXED typo (ideRequired → hideRequired)
+        });
+    });
+
+    // ================= LOAD USERS (TOKEN ADDED) =================
+    function loadUsers(){
+        $.ajax({
+            url: apiBase,
+            type: "GET",
+            headers: {
+                "Authorization": "Bearer " + getToken()
+            },
+            success: function(data){
+                let rows="";
+                data.forEach(u=>{
+                    rows+=`
+                        <tr>
+                            <td>${u.id}</td>
+                            <td>${u.fullName}</td>
+                            <td>${u.email}</td>
+                            <td>${u.mobile}</td>
+                            <td>${u.gender}</td>
+                            <td>${u.role}</td>
+                            <td>${u.status?'Active':'Inactive'}</td>
+                            <td>
+                                <button class='icon-btn edit-btn' onclick='editUser(${u.id})' title='Edit'>
+                                    <i class="fa-solid fa-user-pen"></i>
+                                </button>
+                                <button class='icon-btn delete-btn' onclick='deleteUser(${u.id})' title='Delete'>
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                $("#tblUsers").html(rows);
+            },
+            error:function(err){
+                console.log(err);
+                toastr.error("401 Unauthorized - Token missing/invalid");
+            }
+        });
+    }
+
+    // ================= EDIT (TOKEN ADDED) =================
+    function editUser(id){
+        selectedId=id;
+
+        $.ajax({
+            url: apiBase+"/"+id,
+            type: "GET",
+            headers: {
+                "Authorization": "Bearer " + getToken()
+            },
+            success:function(u){
+                $("#FullName").val(u.fullName);
+                $("#UserName").val(u.username);
+                $("#Email").val(u.email);
+                $("#Mobile").val(u.mobile);
+                $("#Gender").val(u.gender);
+                $("#Role").val(u.role);
+
+                $(".req").hide();
+                $("#btnUpdate").prop("disabled",false);
+                $("#btnClear").prop("disabled",false);
+            }
+        });
+    }
+
+    // ================= UPDATE (TOKEN ADDED) =================
+    function updateUser(){
+
+        if(selectedId==0){
+            toastr.info("Please click Edit first");
+            return;
+        }
+
+        if($("#FullName").val().trim()==""){
+            return showRequired("#FullName","Enter full name");
+        }
+
+        if($("#UserName").val().trim()==""){
+            return showRequired("#UserName","Enter username");
+        }
+
+        let email=$("#Email").val().trim();
+
+        if(email==""){
+            return showRequired("#Email","Enter email");
+        }
+
+        if(!validEmail(email)){
+            $("#Email").addClass("input-error").focus();
+            toastr.info("Enter valid email");
+            return;
+        }
+
+        let mobile=$("#Mobile").val().trim();
+
+        if(mobile==""){
+            return showRequired("#Mobile","Enter mobile no");
+        }
+
+        if(mobile.length!=10 || !/^\d+$/.test(mobile)){
+            $("#Mobile").addClass("input-error").focus();
+            toastr.info("Enter valid 10 digit mobile no");
+            return;
+        }
+
+        if($("#Gender").val()==""){
+            return showRequired("#Gender","Select gender");
+        }
+
+        if($("#Role").val()==""){
+            return showRequired("#Role","Select role");
+        }
+
+        let model={
+            fullName:$("#FullName").val(),
+            username:$("#UserName").val(),
+            email:email,
+            mobile:mobile,
+            gender:$("#Gender").val(),
+            role:$("#Role").val()
+        };
+
+        $.ajax({
+            url:apiBase+"/"+selectedId,
+            type:"PUT",
+            contentType:"application/json",
+            data:JSON.stringify(model),
+            headers: {
+                "Authorization": "Bearer " + getToken()
+            },
+            success:function(){
+                toastr.success("User updated successfully");
+                loadUsers();
+                clearForm();
+            },
+            error:function(){
+                toastr.error("Update failed");
+            }
+        });
+    }
+
+    // ================= DELETE (TOKEN ADDED) =================
+    function deleteUser(id){
+        if(!confirm("Are you sure want to delete this user ?"))
+            return;
+
+        $.ajax({
+            url:apiBase+"/"+id,
+            type:"DELETE",
+            headers: {
+                "Authorization": "Bearer " + getToken()
+            },
+            success:function(){
+                toastr.success("User deleted successfully");
+                loadUsers();
+            },
+            error:function(){
+                toastr.error("Delete failed");
+            }
+        });
+    }
+
+    // ================= CLEAR =================
+    function clearForm(){
+        selectedId=0;
+        $("input,select").val("");
+        $(".input-box").removeClass("input-error");
+        $(".req").hide();
+        $("#btnUpdate").prop("disabled",true);
+        $("#btnClear").prop("disabled",true);
+    }
+
+    // ================= EMAIL VALID =================
+    function validEmail(email){
+        let x=document.createElement("input");
+        x.type="email";
+        x.value=email;
+        return x.checkValidity();
+    }
+
+    // ================= SEARCH =================
+    $("#searchBox").on("keyup",function(){
+        let value=$(this).val().toLowerCase();
+        $("#tblUsers tr").filter(function(){
+            $(this).toggle(
+            $(this).text().toLowerCase().indexOf(value)>-1
+        );
+      });
+    });
+
+    // ================= MOBILE ONLY =================
+    $("#Mobile").on("input",function(){
+        this.value=this.value.replace(/\D/g,'');
+    });
+
+</script>

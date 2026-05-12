@@ -1,0 +1,292 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        font-family: Segoe UI;
+    }
+
+    body {
+        background: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px), radial-gradient(circle at 15% 20%,rgba(59,130,246,.18),transparent 28%), radial-gradient(circle at 80% 75%,rgba(14,165,233,.14),transparent 25%), linear-gradient(135deg,#0b1120,#111827,#172554);
+        background-size: 40px 40px,40px 40px,cover,cover,cover;
+    }
+
+        body:before {
+            content: "";
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            background: #2563eb;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: .20;
+            top: -100px;
+            left: -100px;
+        }
+
+        body:after {
+            content: "";
+            position: fixed;
+            width: 340px;
+            height: 340px;
+            background: #38bdf8;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: .16;
+            right: -90px;
+            bottom: -100px;
+        }
+
+    .login-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 950px;
+        overflow: hidden;
+        border-radius: 30px;
+        background: rgba(255,255,255,.07);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255,255,255,.08);
+        box-shadow: 0 30px 90px rgba(0,0,0,.4);
+    }
+
+    .left-side {
+        padding: 70px 55px;
+        background: linear-gradient(160deg,#1d4ed8,#0f172a);
+    }
+
+    .badge-ai {
+        display: inline-block;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: rgba(147,197,253,.15);
+        color: #bfdbfe;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .hero-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: white;
+        margin-top: 22px;
+        line-height: 1.2;
+    }
+
+    .hero-text {
+        color: #bfdbfe;
+        margin-top: 18px;
+        line-height: 1.7;
+    }
+
+    .feature {
+        margin-top: 18px;
+        color: white;
+        font-weight: 600;
+    }
+
+    .right-side {
+        padding: 55px;
+    }
+
+    .form-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: white;
+    }
+
+    .form-sub {
+        color: #94a3b8;
+        margin-bottom: 30px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #dbeafe;
+    }
+
+    .input-wrap {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 14px;
+        top: 13px;
+        opacity: .6;
+    }
+
+    .form-control {
+        padding: 13px 14px 13px 42px;
+        background: rgba(255,255,255,.06) !important;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 14px;
+        color: #fff !important;
+    }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-control:focus {
+            background: rgba(255,255,255,.09) !important;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 4px rgba(96,165,250,.12);
+            outline: none;
+        }
+
+
+    /* Autofill white fix */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+        -webkit-text-fill-color: #ffffff !important;
+        -webkit-box-shadow: 0 0 0 1000px rgba(255,255,255,.06) inset !important;
+        box-shadow: 0 0 0 1000px rgba(255,255,255,.06) inset !important;
+        background-color: transparent !important;
+        caret-color: white !important;
+        transition: background-color 9999s ease-in-out 0s;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 14px;
+        margin-top: 12px;
+        font-weight: 700;
+        background: linear-gradient(90deg,#3b82f6,#2563eb);
+        box-shadow: 0 12px 30px rgba(37,99,235,.35);
+        transition: .3s;
+    }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+    .error-msg {
+        margin-top: 14px;
+        color: #fca5a5;
+        font-size: 14px;
+    }
+
+    .bottom-link {
+        margin-top: 20px;
+        text-align: center;
+        color: #94a3b8;
+    }
+
+        .bottom-link a {
+            color: #93c5fd;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+</style>
+
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+        <div class="row g-0">
+
+            <div class="col-md-5 left-side">
+
+                <div class="badge-ai">
+                    Secure Access Portal
+                </div>
+
+                <div class="hero-title">
+                    Welcome Back
+                </div>
+
+                <div class="hero-text">
+                    Login to continue managing inventory workflows and approvals.
+                </div>
+
+                <div class="feature">✓ Secure Authentication</div>
+                <div class="feature">✓ AI Assisted Dashboard</div>
+                <div class="feature">✓ Enterprise Security</div>
+
+            </div>
+
+
+
+            <div class="col-md-7 right-side">
+
+                <form method="post" asp-action="Login" asp-controller="Account" autocomplete="off">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-title">
+                        Sign In
+                    </div>
+
+                    <div class="form-sub">
+                        Access your workspace
+                    </div>
+
+                    <div class="mb-4">
+                        <label>Username</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">👤</span>
+                            <input name="username"
+                                   class="form-control"
+                                   placeholder="Enter username"
+                                   autocomplete="username"
+                                   required />
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label>Password</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">🔒</span>
+                            <input type="password"
+                                   name="password"
+                                   class="form-control"
+                                   placeholder="Enter password"
+                                   autocomplete="current-password"
+                                   required />
+                        </div>
+                    </div>
+
+                    <button class="login-btn" type="submit">
+                        Login →
+                    </button>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="error-msg">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <div class="bottom-link">
+                        New user?
+                        <a href="/Account/Register">Create Account</a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

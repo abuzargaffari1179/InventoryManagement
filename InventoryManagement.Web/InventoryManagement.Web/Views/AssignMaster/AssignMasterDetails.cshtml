@@ -1,0 +1,837 @@
+﻿@{
+    ViewData["Title"] = "Assignment Master";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    .page-card {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.08);
+        margin-bottom: 25px;
+        overflow: visible;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap; /* 🔥 important */
+        gap: 10px;
+    }
+
+    .content-scroll {
+        padding: 18px 20px;
+    }
+
+    .form-grid-6 {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 15px;
+    }
+
+    .input-box {
+        border: 1px solid #dbe3ef;
+        padding: 10px;
+        border-radius: 10px;
+        width: 100%;
+    }
+
+    .action-btn {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .update-btn {
+        background: #10b981;
+        color: #fff;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        align-items: end;
+    }
+
+    .search-box {
+        width: 100%;
+        max-width: 260px;
+        padding: 8px 14px;
+        border-radius: 30px;
+        border: 1px solid #cbd5e1;
+        margin-left: 0; /* ❌ remove fixed margin */
+    }
+
+    .list-scroll {
+        max-height: 250px;
+        overflow-y: auto;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-top: none;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .list-table {
+        width: 100%;
+        border-collapse: separate; /* collapse hatao */
+        border-spacing: 0 5px; /* ye tera visual gap dega */
+    }
+
+        .list-table thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+            .list-table thead th {
+                position: sticky;
+                top: 2px;
+                background: #16a34a;
+                color: #fff;
+                padding: 14px;
+                z-index: 11;
+                box-shadow: 0 2px 6px rgba(0,0,0,.08);
+                border-right: 1px solid rgba(255,255,255,.45); /* white divider */
+            }
+
+                .list-table thead th:last-child {
+                    border-right: none;
+                }
+
+        .list-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            border-right: 1px solid #d6d6d6; /* light black divider */
+            background: #fff;
+        }
+
+            .list-table td:last-child {
+                border-right: none;
+            }
+
+    .icon-btn {
+        border: none;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .edit-btn {
+        background: #dbeafe;
+        color: #2563eb;
+    }
+
+    .delete-btn {
+        background: #fee2e2;
+        color: #ef4444;
+    }
+
+    .req {
+        display: none;
+        color: red;
+        margin-left: 4px;
+    }
+
+    .form-grid-responsive {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .btn-group {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .clear-btn {
+        background: #64748b;
+        color: #fff;
+    }
+
+    .error-text {
+        color: red;
+        font-size: 12px;
+        display: none;
+    }
+
+    /* select2 full width */
+
+    .select2-dropdown {
+        z-index: 9999 !important;
+    }
+
+    /* height match input */
+    .select2-selection--single {
+        height: 42px !important;
+        padding: 6px;
+        border-radius: 10px !important;
+        border: 1px solid #dbe3ef !important;
+    }
+
+    /* text align */
+    .select2-selection__rendered {
+        line-height: 28px !important;
+    }
+
+    /* arrow align */
+    .select2-selection__arrow {
+        height: 42px !important;
+    }
+
+    /* 📱 MOBILE */
+    @@media (min-width: 768px) {
+        .form-grid-responsive {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .btn-group {
+            grid-column: span 2;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .search-box {
+            width: 100%;
+            max-width: 100%;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .form-grid-6 {
+            grid-template-columns: 1fr;
+        }
+
+            .form-grid-6 > div {
+                grid-column: span 1 !important;
+            }
+    }
+
+</style>
+
+
+<!-- ===================== TOP SECTION ===================== -->
+
+<div class="form-grid-6">
+
+    <!-- ITEM ASSIGN -->
+    <div style="grid-column: span 3;">
+        <div class="page-card">
+
+            <div class="page-header">Item Assign Master</div>
+
+            <div class="content-scroll">
+
+                <div class="form-grid-responsive">
+
+                    <div>
+                        <label>Item <span id="starItem" class="req">*</span></label>
+                        <select id="AssignItemId" class="input-box"></select>
+                    </div>
+
+                    <div>
+                        <label>Brand <span id="starBrand" class="req">*</span></label>
+                        <select id="AssignBrandId" class="input-box"></select>
+                    </div>
+
+                    <div class="btn-group">
+                        <button id="btnItemSave" class="action-btn update-btn" onclick="saveItemAssign()">Submit</button>
+                        <button id="btnItemUpdate" class="action-btn update-btn" onclick="updateItemAssign()" style="display:none;">Update</button>
+                        <button class="action-btn clear-btn" onclick="clearItemForm()">Clear</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- CATEGORY ASSIGN -->
+    <div style="grid-column: span 3;">
+        <div class="page-card">
+
+            <div class="page-header">Category Assign Master</div>
+
+            <div class="content-scroll">
+
+                <div class="form-grid-responsive">
+
+                    <div>
+                        <label>Category <span id="starCategory" class="req">*</span></label>
+                        <select id="AssignCategoryId" class="input-box"></select>
+                    </div>
+
+                    <div>
+                        <label>Users <span id="starUser" class="req">*</span></label>
+                        <select id="AssignUserId" class="input-box"></select>
+                    </div>
+
+                    <div class="btn-group">
+                        <button id="btnCatSave" class="action-btn update-btn" onclick="saveCategoryAssign()">Submit</button>
+                        <button id="btnCatUpdate" class="action-btn update-btn" onclick="updateCategoryAssign()" style="display:none;">Update</button>
+                        <button class="action-btn clear-btn" onclick="clearCategoryForm()">Clear</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ===================== LIST SECTION ===================== -->
+
+<div class="form-grid-6">
+
+    <!-- ITEM LIST -->
+    <div style="grid-column: span 3;">
+        <div class="page-card">
+
+            <div class="page-header">
+                <span>Item Assign List</span>
+                <input id="searchItem" class="search-box" placeholder="Search..." />
+            </div>
+
+            <div class="list-scroll">
+                <table class="list-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Item</th>
+                            <th>Brand</th>
+                            <th>Created By</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tblItemAssign"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- CATEGORY LIST -->
+    <div style="grid-column: span 3;">
+        <div class="page-card">
+
+            <div class="page-header">
+                <span>Category Assign List</span>
+                <input id="searchCategory" class="search-box" placeholder="Search..." />
+            </div>
+
+            <div class="list-scroll">
+                <table class="list-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Category</th>
+                            <th>Assign To</th>
+                            <th>Assign By</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tblCategoryAssign"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ===================== SCRIPT ===================== -->
+
+<script>
+
+    const baseUrl = "https://localhost:7099/api";
+
+    function getToken(){
+        return '@Context.Session.GetString("JWT")';
+    }
+
+    $(document).ready(function(){
+        initSelect2();
+        loadItems();
+        loadCategories();
+        loadUsers();
+        loadBrands();
+        loadItemAssignList();
+        loadCategoryAssignList();
+    });
+
+    function initSelect2(){
+
+        $("#AssignItemId").select2({
+            placeholder: "--Select Item--",
+            allowClear: true,
+            width: '100%'
+        });
+
+        $("#AssignBrandId").select2({
+            placeholder: "--Select Brand--",
+            allowClear: true,
+            width: '100%'
+        });
+
+        $("#AssignCategoryId").select2({
+            placeholder: "--Select Category--",
+            allowClear: true,
+            width: '100%'
+        });
+
+        $("#AssignUserId").select2({
+            placeholder: "--Select User--",
+            allowClear: true,
+            width: '100%'
+        });
+    }
+
+    function validateItemForm(){
+
+        $("#starItem").hide();
+        $("#starBrand").hide();
+
+        if(!$("#AssignItemId").val()){
+            $("#starItem").show();
+            return false;
+        }
+
+        if(!$("#AssignBrandId").val()){
+            $("#starBrand").show();
+            return false;
+        }
+
+        return true;
+    }
+
+    function validateCategoryForm(){
+
+        $("#starCategory").hide();
+        $("#starUser").hide();
+
+        if(!$("#AssignCategoryId").val()){
+            $("#starCategory").show();
+            return false;
+        }
+
+        if(!$("#AssignUserId").val()){
+            $("#starUser").show();
+            return false;
+        }
+
+        return true;
+    }
+
+    // ================= DROPDOWN =================
+
+    function loadItems(){
+        $.ajax({
+            url: baseUrl + "/item",
+            headers:{ Authorization:"Bearer "+getToken() },
+            success:function(data){
+
+                let opt="<option value=''>--Select Item--</option>";
+                data.forEach(i=>{
+                    opt+=`<option value="${i.id}">${i.itemName}</option>`;
+                });
+
+                $("#AssignItemId").html(opt).trigger('change');
+            }
+        });
+    }
+
+    function loadCategories(){
+        $.ajax({
+            url: baseUrl + "/category",
+            headers:{ Authorization:"Bearer "+getToken() },
+            success:function(data){
+                let opt="<option value=''>--Select Category--</option>";
+                data.forEach(c=>{
+                    opt+=`<option value="${c.id}">${c.categoryName}</option>`;
+                });
+                $("#AssignCategoryId").html(opt).trigger('change');
+            }
+        });
+    }
+
+    function loadBrands(){
+        $.ajax({
+            url: baseUrl + "/brand",
+            headers:{ Authorization:"Bearer "+getToken() },
+            success:function(data){
+                let opt="<option value=''>--Select Brand--</option>";
+                data.forEach(b=>{
+                    opt+=`<option value="${b.id}">${b.brandName}</option>`;
+                });
+                $("#AssignBrandId").html(opt).trigger('change');
+            }
+        });
+    }
+
+    function loadUsers(){
+        $.ajax({
+            url: baseUrl + "/usermanagement/dropdown-users",
+            headers:{ Authorization:"Bearer "+getToken() },
+            success:function(data){
+                let opt="<option value=''>--Select User--</option>";
+                data.forEach(u=>{
+                    opt+=`<option value="${u.id}">${u.name}</option>`;
+                });
+                $("#AssignUserId").html(opt).trigger('change');
+            }
+        });
+    }
+
+
+    // ================= SAVE =================
+
+    function saveItemAssign(){
+
+        if(!validateItemForm()){
+            toastr.info("Please fill required fields");
+            return;
+        }
+
+        $.ajax({
+            url: baseUrl + "/itemassign",
+            type:"POST",
+            headers:{ Authorization:"Bearer "+getToken() },
+            contentType:"application/json",
+            data:JSON.stringify({
+                itemId:Number($("#AssignItemId").val()),
+                assignedBrandId:Number($("#AssignBrandId").val())
+            }),
+            success:function(res){
+                toastr.success(res.message || "Item Assigned");
+                clearItemForm();
+                loadItemAssignList();
+            },
+            error:function(xhr){
+
+                if(xhr.status === 400){
+                    toastr.warning(xhr.responseText || "Already exists");
+                }else{
+                    toastr.error("Something went wrong");
+                }
+            }
+        });
+    }
+
+
+    function saveCategoryAssign(){
+
+        if(!validateCategoryForm()){
+            toastr.info("Please fill required fields");
+            return;
+        }
+
+        $.ajax({
+            url: baseUrl + "/categoryassign",
+            type:"POST",
+            headers:{ Authorization:"Bearer "+getToken() },
+            contentType:"application/json",
+            data:JSON.stringify({
+                categoryId:Number($("#AssignCategoryId").val()),
+                assignedUserId:Number($("#AssignUserId").val())
+            }),
+            success:function(res){
+                toastr.success(res.message || "Category Assigned");
+                clearCategoryForm();
+                loadCategoryAssignList();
+            },
+            error:function(xhr){
+
+                if(xhr.status === 400){
+                    toastr.warning(xhr.responseText || "Already exists");
+                }else{
+                    toastr.error("Something went wrong");
+                }
+            }
+        });
+    }
+
+    function clearItemForm(){
+
+        $("#AssignItemId").val(null).trigger('change');
+        $("#AssignBrandId").val(null).trigger('change');
+
+        $(".req").hide();
+
+        $("#btnItemSave").show();
+        $("#btnItemUpdate").hide();
+
+        loadItems();
+        loadBrands();
+        loadItemAssignList();
+    }
+
+    function clearCategoryForm(){
+
+        $("#AssignCategoryId").val(null).trigger('change');
+        $("#AssignUserId").val(null).trigger('change');
+
+        $(".req").hide();
+
+        $("#btnCatSave").show();
+        $("#btnCatUpdate").hide();
+
+        loadCategories();
+        loadUsers();
+        loadCategoryAssignList();
+    }
+
+    // ================= LIST =================
+
+    function loadItemAssignList(){
+
+        $.ajax({
+            url: baseUrl + "/itemassign",
+            headers:{ Authorization:"Bearer "+getToken() },
+            success:function(data){
+
+                let rows="";
+
+                   if(data.length===0){
+                        rows = `
+                        <tr>
+                            <td colspan="4" style="text-align:center; padding:20px; color:gray;">
+                                No Data Found
+                            </td>
+                        </tr>`;
+                    }
+
+                data.forEach((x,i)=>{
+                          rows+=`
+                                <tr>
+                                    <td>${i+1}</td>
+                                    <td>${x.itemName}</td>
+                                    <td>${x.brandName}</td>
+                                    <td>${x.createdBy ?? '-'}</td>
+                                    <td>
+                                        <button class='icon-btn edit-btn' onclick='editItem(${x.id})'>
+                                            <i class="fa-solid fa-user-pen"></i>
+                                        </button>
+                                        <button class='icon-btn delete-btn' onclick='deleteItem(${x.id})'>
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                    </td>
+                                </tr>`;
+                });
+
+                $("#tblItemAssign").html(rows);
+            }
+        });
+
+    }
+
+    let editId = 0;
+
+    function editItem(id){
+        editId = id;
+
+        $.ajax({
+            url: baseUrl + "/itemassign/" + id,
+            headers:{ Authorization:"Bearer "+getToken() },
+            success:function(d){
+
+                // delay for select2 binding
+                setTimeout(() => {
+                    $("#AssignItemId").val(d.itemId).trigger('change');
+                    $("#AssignBrandId").val(d.assignedBrandId).trigger('change');
+                }, 100);
+
+                $("#btnItemSave").hide();
+                $("#btnItemUpdate").show();
+            }
+        });
+    }
+
+    function updateItemAssign(){
+
+        if(!validateItemForm()) return;
+
+        $.ajax({
+            url: baseUrl + "/itemassign/" + editId,
+            type:"PUT",
+            headers:{ Authorization:"Bearer "+getToken() },
+            contentType:"application/json",
+            data:JSON.stringify({
+                id:editId,
+                itemId:Number($("#AssignItemId").val()),
+                assignedBrandId:Number($("#AssignBrandId").val())
+            }),
+            success:function(res){
+                toastr.success(res.message || "Updated");
+                clearItemForm();
+                loadItemAssignList();
+            },
+            error:function(xhr){
+
+                if(xhr.status === 400){
+                    toastr.warning(xhr.responseText || "Already exists");
+                }else{
+                    toastr.error("Update failed");
+                }
+            }
+        });
+    }
+
+    function deleteItem(id){
+
+        if(!confirm("Delete record?")) return;
+
+        $.ajax({
+            url: baseUrl + "/itemassign/" + id,
+            type:"DELETE",
+            headers:{ Authorization:"Bearer "+getToken() },
+            success:function(){
+                toastr.success("Deleted");
+                loadItemAssignList();
+            }
+        });
+    }
+
+    function loadCategoryAssignList(){
+
+        $.ajax({
+            url: baseUrl + "/categoryassign",
+            headers:{ Authorization:"Bearer "+getToken() },
+            success:function(data){
+
+                let rows="";
+
+                 if(data.length===0){
+                        rows = `
+                        <tr>
+                            <td colspan="4" style="text-align:center; padding:20px; color:gray;">
+                                No Data Found
+                            </td>
+                        </tr>`;
+                    }
+
+                data.forEach((x,i)=>{
+                       rows+=`
+                            <tr>
+                                <td>${i+1}</td>
+                                <td>${x.categoryName}</td>
+                                <td>${x.userName}</td>
+                                <td>${x.createdBy ?? '-'}</td>
+                                <td>
+                                    <button class='icon-btn edit-btn' onclick='editCategory(${x.id})'>
+                                        <i class="fa-solid fa-user-pen"></i>
+                                    </button>
+                                    <button class='icon-btn delete-btn' onclick='deleteCategory(${x.id})'>
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </td>
+                            </tr>`;
+                });
+
+                $("#tblCategoryAssign").html(rows);
+            }
+        });
+
+    }
+
+    let editCatId = 0;
+
+    function editCategory(id){
+
+        editCatId = id;
+
+        $.ajax({
+            url: baseUrl + "/categoryassign/" + id,
+            headers:{ Authorization:"Bearer "+getToken() },
+            success:function(d){
+
+                $("#AssignCategoryId").val(d.categoryId).trigger('change');
+                $("#AssignUserId").val(d.assignedUserId).trigger('change');
+
+                $("#btnCatSave").hide();
+                $("#btnCatUpdate").show();
+
+                toastr.info("Edit mode enabled");
+            }
+        });
+    }
+
+    function updateCategoryAssign(){
+
+        if(!validateCategoryForm()) return;
+
+        $.ajax({
+            url: baseUrl + "/categoryassign/" + editCatId,
+            type:"PUT",
+            headers:{ Authorization:"Bearer "+getToken() },
+            contentType:"application/json",
+            data:JSON.stringify({
+                id:editCatId,
+                categoryId:Number($("#AssignCategoryId").val()),
+                assignedUserId:Number($("#AssignUserId").val())
+            }),
+            success:function(res){
+                toastr.success(res.message || "Updated");
+                clearCategoryForm();
+                loadCategoryAssignList();
+            },
+            error:function(xhr){
+
+                if(xhr.status === 400){
+                    toastr.warning(xhr.responseText || "Already exists");
+                }else{
+                    toastr.error("Update failed");
+                }
+            }
+        });
+    }
+
+    function deleteCategory(id){
+
+        if(!confirm("Delete record?")) return;
+
+        $.ajax({
+            url: baseUrl + "/categoryassign/" + id,
+            type:"DELETE",
+            headers:{ Authorization:"Bearer "+getToken() },
+            success:function(){
+                toastr.success("Deleted");
+                loadCategoryAssignList();
+            },
+            error:function(){
+                toastr.error("Delete failed");
+            }
+        });
+    }
+
+        // ITEM SEARCH
+    $("#searchItem").on("keyup", function () {
+        let value = $(this).val().toLowerCase();
+        $("#tblItemAssign tr").filter(function () {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+        });
+    });
+
+    // CATEGORY SEARCH
+    $("#searchCategory").on("keyup", function () {
+        let value = $(this).val().toLowerCase();
+        $("#tblCategoryAssign tr").filter(function () {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+        });
+    });
+
+</script>
